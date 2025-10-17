@@ -209,7 +209,13 @@ var AncientsExtraInfo = {
         "exclude": null
     },
     "nogardnit": { // Idle
-        "goalIdle": function (baseLevel, oldLevel, alpha, transcended, wepwawetLeveledBeyond8k, hybridRatio) { return baseLevel.pow(0.8); },
+        "goalIdle": function(baseLevel, oldLevel, alpha, transcended, wepwawetLeveledBeyond8k, hybridRatio) {
+            if(wepwawetLeveledBeyond8k) {
+                return baseLevel.times(0.905).pow(0.8);
+            } else {
+                return baseLevel.times(0.926).pow(0.8);
+            }
+        },
         "goalHybrid": "goalIdle",
         "goalActive": null,
         "exclude": null
